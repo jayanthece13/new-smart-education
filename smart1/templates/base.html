@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Smart Education{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'smart1/css/styles.css' %}?v=1">
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="heading">
+  <a class="menu-btn" href="javascript:void(0)" onclick="toggleLeftPanel()">☰</a>
+  <div class="brand"><a href="{% url 'home' %}">Smart Education</a></div>
+</div>
+  <nav class="topnav">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'material' %}">Material</a>
+    <a href="{% url 'quiz' %}">Quiz</a>
+    <a href="{% url 'progress' %}">Progress</a>
+    
+    <a href="javascript:void(0)" onclick="toggleFeatures()">Features</a>
+  </nav>
+</header>
+
+<!-- Left Panel (Login/Signup) -->
+<aside id="left-panel">
+  <h2>User Access</h2>
+  <div class="card">👤 User Profile<h1>{{request.user}}</h1></div>
+  <div class="card">🤖 Ask AI</div>
+  <div class="card">💬 Chat</div>
+  <div class="card">📚 Course Catalog</div>
+  <div class="card"><a href="{% url 'leaderboard' %}" style="text-decoration: none;">🎯 Leaderboard</a></div>
+  
+  
+  
+  {% if request.user.is_authenticated %}
+   <a href="{% url 'logout' %}"><button class="btn" >Logout</button></a>
+  {% else %}
+  <a href="{% url 'login' %}"><button class="btn" >Login</button></a>
+  <a href="{% url 'register' %}" ><button class="btn" >Register</button></a>
+  {% endif%}
+  
+  
+</aside>
+
+<!-- Right Features Panel -->
+<aside id="features-panel">
+  <h2>Core Features</h2>
+  <div class="card">📘 Personalized Learning</div>
+  <div class="card">🌍 Anytime, Anywhere</div>
+  <div class="card">👥 Collaborative Classrooms</div>
+  
+  <div class="card">📊 Smart Analytics</div>
+  <div class="card">✨ Comfort & Accessibility</div>
+</aside>
+
+<!-- Overlay -->
+<div id="overlay" onclick="closeAllPanels()"></div>
+
+
+
+
+<main class="container">
+  
+  {% block content %}{% endblock %}
+  
+</main>
+
+<footer class="site-footer">
+  © {{ now|date:"Y" }} Smart Education. All rights reserved.
+</footer>
+
+<script src="{% static 'smart1/js/app.js' %}">// Panels + overlay
+
+</script>
+</body>
+</html>

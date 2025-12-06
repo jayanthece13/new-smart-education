@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Material • Smart Education{% endblock %}
+{% block content %}
+<!--<style>
+  
+  .con{
+   
+    display:flex;
+    gap: 2em;
+    justify-content: space-evenly;
+    align-items: center;
+    
+  }
+  .btcon{ display:flex;
+    gap: 2em;}
+  .card1 {
+  background: #4f46e5;
+  color: white;
+  padding: 40px 60px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: transform 0.2s, background 0.3s;
+}
+.card1:hover {
+  transform: scale(1.05);
+  background: #4338ca;
+}
+.abc{min-height: 55vh;}
+</style>
+<div class="con">
+  <div class="btcon">
+  <button class="card1" onclick="loadQuiz('CSE')">CSE</button>
+  <button class="card1" onclick="loadQuiz('ECE')">ECE</button>
+  <button class="card1" onclick="loadQuiz('MECH')">MECH</button>
+  <button class="card1" onclick="loadQuiz('CIVIL')">CIVIL</button>
+</div>
+</div>
+
+<div id="quizContainer"></div>
+<div class="abc">
+
+</div>
+
+<script>
+let currentBranch = "";
+let currentQuestions = [];
+
+async function loadQuiz(branch) {
+  currentBranch = branch;
+  const res = await fetch(`/get-quiz/?branch=${branch}`);
+  const data = await res.json();
+
+  if (data.status === "ok") {
+    currentQuestions = data.questions;
+    renderQuiz(currentQuestions);
+  }
+}
+
+function renderQuiz(questions) {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+
+  questions.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.innerHTML = `
+      <h3>Q${i + 1}. ${q.question}</h3>
+      ${q.options.map(opt => `
+        <label>
+          <input type="radio" name="q${i}" value="${opt}"> ${opt}
+        </label><br>
+      `).join("")}
+    `;
+    container.appendChild(div);
+  });
+  const sub=document.createElement("button");
+  sub.textContent="submit";
+ 
+  container.appendChild(sub);
+  sub.onclick=submitQuiz;
+   
+}
+
+async function submitQuiz() {
+  let score = 0;
+  currentQuestions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked` );
+    if (selected && selected.value === q.answer) {
+      score++;
+    }
+  });
+
+  alert(`You scored ${score} out of ${currentQuestions.length}`);
+
+  // Save to backend
+  await fetch("/save-result/", {
+    method: "POST",
+    headers: {"Content-Type": "application/json","X-CSRFToken": getCookie("csrftoken")},
+    body: JSON.stringify({username: "Student1", branch: currentBranch, score})
+  });
+}
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>-->
+<style>
+  .con{
+    display:flex;
+    gap: 2em;
+    justify-content: space-evenly;
+    align-items: center;
+  }
+  .btcon{ display:flex; gap: 2em; }
+  .card1 {
+    background: #4f46e5;
+    color: white;
+    padding: 40px 60px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.3s;
+  }
+  .card1:hover {
+    transform: scale(1.05);
+    background: #4338ca;
+  }
+  .abc{min-height: 55vh;}
+
+  /* ✅ Correct/Wrong highlighting */
+  .correct { background-color: #c8e6c9; border-radius: 6px; padding:4px; }
+  .wrong { background-color: #ffcdd2; border-radius: 6px; padding:4px; }
+</style>
+<h1>quiz-</h1>
+<div class="con">
+  <div class="btcon">
+    <button class="card1" onclick="loadQuiz('CSE')">CSE</button>
+    <button class="card1" onclick="loadQuiz('ECE')">ECE</button>
+    <button class="card1" onclick="loadQuiz('MECH')">MECH</button>
+    <button class="card1" onclick="loadQuiz('CIVIL')">CIVIL</button>
+  </div>
+</div>
+
+<div id="quizContainer"></div>
+<div class="abc"></div>
+
+<script>
+let currentBranch = "";
+let currentQuestions = [];
+
+async function loadQuiz(branch) {
+  currentBranch = branch;
+  const res = await fetch(`/get-quiz/?branch=${branch}`);
+  const data = await res.json();
+
+  if (data.status === "ok") {
+    currentQuestions = data.questions;
+    renderQuiz(currentQuestions);
+  }
+}
+
+function renderQuiz(questions) {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+
+  questions.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.classList.add("question-box");
+    div.setAttribute("data-answer", q.answer);
+
+    div.innerHTML = `
+      <h3>Q${i + 1}. ${q.question}</h3>
+      ${q.options.map(opt => `
+        <label>
+          <input type="radio" name="q${i}" value="${opt}"> ${opt}
+        </label><br>
+      `).join("")}
+    `;
+    container.appendChild(div);
+  });
+
+  const sub = document.createElement("button");
+  sub.textContent = "Submit";
+  container.appendChild(sub);
+  sub.onclick = submitQuiz;
+}
+
+async function submitQuiz() {
+  let score = 0;
+
+  currentQuestions.forEach((q, i) => {
+    const qBox = document.querySelectorAll(".question-box")[i];
+    const correctAnswer = q.answer;
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+
+    if (selected) {
+      const selectedLabel = selected.parentElement;
+
+      if (selected.value === correctAnswer) {
+        selectedLabel.classList.add("correct");
+        score++;
+      } else {
+        selectedLabel.classList.add("wrong");
+        // also show the correct one in green
+        [...qBox.querySelectorAll("input")].forEach(inp => {
+          if (inp.value === correctAnswer) {
+            inp.parentElement.classList.add("correct");
+          }
+        });
+      }
+    }
+  });
+
+  alert(`You scored ${score} out of ${currentQuestions.length}`);
+
+  // Save to backend
+  await fetch("/save-result/", {
+    method: "POST",
+    headers: {"Content-Type": "application/json","X-CSRFToken": getCookie("csrftoken")},
+    body: JSON.stringify({username: "Student1", branch: currentBranch, score})
+  });
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+
+
+
+{% endblock%}

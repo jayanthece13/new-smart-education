@@ -1,0 +1,29 @@
+{% load static %}
+<section id="quiz">
+  <h2>Adaptive Quiz</h2>
+  <p id="question">What does AI stand for?</p>
+  <button onclick="checkAnswer(false)">Artificial Info</button>
+  <button onclick="checkAnswer(true)">Artificial Intelligence</button>
+  <button onclick="checkAnswer(false)">Automated Interaction</button>
+  <p id="quiz-result"></p>
+</section>
+
+<section id="progress">
+  <h2>Progress Tracking</h2>
+  <div class="progress-bar"><div id="progress" class="progress">0%</div></div>
+  <button onclick="increaseProgress()">Complete Lesson</button>
+</section>
+
+<section id="lesson">
+  <h2>Gamified Lesson</h2>
+  <p>Points: <span id="points">0</span> | Streak: <span id="streak">0</span></p>
+  <button onclick="earnPoints()">Start Lesson</button>
+</section>
+
+<section id="community">
+  <h2>Community Forum</h2>
+  <div id="messages" class="card" style="max-height:200px; overflow:auto;"></div>
+  <input id="username" placeholder="Your name">
+  <input id="msg" placeholder="Message">
+  <button onclick="sendMessage()">Send</button>
+</section>

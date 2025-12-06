@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home • Smart Education{% endblock %}
+
+{% block content %}
+
+<!-- PatchWall-style auto-scrolling quote strip -->
+<section class="patchwall">
+  <div class="strip" id="quotes-strip">
+    <!-- Replace images/quotes as you like -->
+    <figure class="tile">
+      <img src="{% static 'img/quotes/einstein.jpg' %}" alt="Einstein">
+      <figcaption>“Education is not the learning of facts, but the training of the mind to think.” — Albert Einstein</figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="{% static 'img/quotes/abdul_kalam.jpg' %}" alt="APJ Abdul Kalam">
+      <figcaption>“Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.” — A. P. J. Abdul Kalam</figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="{% static 'img/quotes/marie_curie.jpg' %}" alt="Marie Curie">
+      <figcaption>“Nothing in life is to be feared, it is only to be understood.” — Marie Curie</figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="{% static 'img/quotes/nelson_mandela.jpg' %}" alt="Mandela">
+      <figcaption>“Education is the most powerful weapon which you can use to change the world.” — Nelson Mandela</figcaption>
+    </figure>
+
+    <!-- duplicate set for seamless loop -->
+    <figure class="tile">
+      <img src="{% static 'img/quotes/einstein.jpg' %}" alt="Einstein">
+      <figcaption>“Education is not the learning of facts, but the training of the mind to think.” — Albert Einstein</figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="{% static 'img/quotes/abdul_kalam.jpg' %}" alt="APJ Abdul Kalam">
+      <figcaption>“Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.” — A. P. J. Abdul Kalam</figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="{% static 'img/quotes/marie_curie.jpg' %}" alt="Marie Curie">
+      <figcaption>“Nothing in life is to be feared, it is only to be understood.” — Marie Curie</figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="{% static 'img/quotes/nelson_mandela.jpg' %}" alt="Mandela">
+      <figcaption>“Education is the most powerful weapon which you can use to change the world.” — Nelson Mandela</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Books / Authors & Scientists Cards -->
+<section class="cards">
+  <h2>Great Authors & Scientists</h2>
+  <div class="grid">
+    <article class="card book">
+      <img src="{% static 'img/books/einstein_relativity.jpg' %}" alt="">
+      <h3>Relativity — Albert Einstein</h3>
+      <p>Popular exposition of the special & general theories of relativity.</p>
+      <a class="btn small" href="#">Read more</a>
+    </article>
+
+    <article class="card book">
+      <img src="{% static 'img/books/abdul_kalam_wings_of_fire.jpg' %}" alt="">
+      <h3>Wings of Fire — A. P. J. Abdul Kalam</h3>
+      <p>An inspiring autobiography of India’s Missile Man and President.</p>
+      <a class="btn small" href="#">Read more</a>
+    </article>
+
+    <article class="card book">
+      <img src="{% static 'img/books/charles.jpg' %}" alt="">
+      <h3>The autobiography of Charles darwin —Charles darwin</h3>
+      <p>origin of species and theory of evolution</p>
+      <a class="btn small" href="#">Read more</a>
+    </article>
+
+    <article class="card book">
+      <img src="{% static 'img/books/stephen_hawking_brief_history.jpg' %}" alt="">
+      <h3>A Brief History of Time — Stephen Hawking</h3>
+      <p>From the Big Bang to black holes—cosmology made accessible.</p>
+      <a class="btn small" href="#">Read more</a>
+    </article>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra %}
+  {# Reuse your main site features on the home page as well #}
+  {% include "main.html" %}
+{% endblock %}

@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Progress{% endblock %}
+
+{% block content %}
+<!--
+<div class="container">
+  <h1 class="text-2xl font-bold mb-6">📊 Your Quiz Progress</h1>
+
+  {% if results %}
+    <div class="mb-8">
+      <canvas id="scoreChart" width="400" height="200"></canvas>
+    </div>
+
+    <table class="table-auto w-full border-collapse border border-gray-300">
+      <thead>
+        <tr class="bg-gray-100">
+          <th class="border px-4 py-2">Date</th>
+          <th class="border px-4 py-2">Branch</th>
+          <th class="border px-4 py-2">Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+          <tr>
+            <td class="border px-4 py-2">{{ r.created_at|date:"M d, Y H:i" }}</td>
+            <td class="border px-4 py-2">{{ r.branch }}</td>
+            <td class="border px-4 py-2">{{ r.score }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>You have not taken any quizzes yet. 🚀</p>
+  {% endif %}
+</div>
+
+ 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const chartData = JSON.parse('{{ chart_data|escapejs }}');
+
+  const ctx = document.getElementById('scoreChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: chartData.labels,
+      datasets: [{
+        label: 'Quiz Scores',
+        data: chartData.scores,
+        borderColor: '#4f46e5',
+        backgroundColor: 'rgba(79,70,229,0.1)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 5,
+        pointHoverRadius: 8,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: true } },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 10   // adjust based on your quiz scoring
+        }
+      }
+    }
+  });
+</script>-->
+{% load custom_filters %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Progress</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+     
+      margin: 0px;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab {
+      padding: 10px 20px;
+      background: #eee;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .tab.active {
+      background: #4f46e5;
+      color: white;
+    }
+    .chart-container {
+      display: none;
+    }
+    .chart-container.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>Progress for {{ request.user.username }}</h1>
+
+  {% if branches %}
+    <!-- Tabs -->
+    <div class="tabs">
+      {% for branch, data in branches.items %}
+        <div class="tab {% if forloop.first %}active{% endif %}" 
+             data-target="chart-{{ forloop.counter }}">
+          {{ branch }}
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Charts -->
+    {% for branch, data in branches.items %}
+      <div class="chart-container {% if forloop.first %}active{% endif %}" id="chart-{{ forloop.counter }}">
+        <h2>{{ branch }} Progress</h2>
+        <canvas id="canvas-{{ forloop.counter }}" width="400" height="200"></canvas>
+      </div>
+
+      <script>
+        const ctx{{ forloop.counter }} = document.getElementById('canvas-{{ forloop.counter }}').getContext('2d');
+        new Chart(ctx{{ forloop.counter }}, {
+          type: 'line',
+          data: {
+            labels: {{ data.dates|safe }},
+            datasets: [{
+              label: '{{ branch }} Scores',
+              data: {{ data.scores|safe }},
+              borderColor: 'blue',
+              borderWidth: 2,
+              fill: false,
+              tension: 0.3
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 10
+              }
+            }
+          }
+        });
+      </script>
+    {% endfor %}
+  {% else %}
+    <p>No quiz results yet. Take a quiz to see your progress!</p>
+  {% endif %}
+
+  <script>
+    // Tab switching logic
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.chart-container').forEach(c => c.classList.remove('active'));
+
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
+
+{% endblock %}
